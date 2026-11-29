@@ -607,7 +607,7 @@ document.addEventListener('drop',e=>{const s=e.target.closest('[data-slot]');if(
 $('#restoref').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);if(!o.pos||!o.assign)throw 0;if(await ask('백업 파일로 현재 데이터를 덮어쓸까요?')){S={...defS(),...o};save();rerender();toast('불러왔어요')}}catch(x){toast('올바른 백업 파일이 아니에요')}};r.readAsText(f);e.target.value=''});
 /* ===== Supabase 동기화 (config.js에 주소·키를 넣으면 켜져요) ===== */
 (function(){const C=window.HW_CONFIG||{};if(!C.url||!C.key||/YOUR_/.test(C.url+C.key))return;
- const U=C.url.replace(/\/$/,'')+'/rest/v1/hw_state',H_={apikey:C.key,Authorization:'Bearer '+C.key,'Content-Type':'application/json'};
+ const U=C.url.replace(/\/$/,'')+'/rest/v1/hw_state',H_={apikey:C.key,'Content-Type':'application/json'};
  let rv='',dirty=false,timer=null,busy=false;SYNC='busy';
  const norm=o=>{const d=defS();const n={...d,...o};DORMS.forEach(b=>{n.pos[b.id]=n.pos[b.id]||d.pos[b.id];n.assign[b.id]=n.assign[b.id]||d.assign[b.id];n.exp[b.id]=n.exp[b.id]||d.exp[b.id]});return n};
  const typing=()=>{const a=document.activeElement;return a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable)};
