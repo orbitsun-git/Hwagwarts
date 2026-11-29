@@ -284,8 +284,8 @@ const DORMS=[
 {id:'r',dorm:'래번클로',act:'과학 퀴즈',c:'#bccbe2',d:'#2f4a7a',a:'#a8794a',gr:'linear-gradient(90deg,#243f73,#b0804f)',pos:{x:410,y:46,w:150,h:105}},
 {id:'s',dorm:'슬리데린',act:'입욕제 만들기',c:'#bdd6c6',d:'#2f6b4a',a:'#aab0b5',gr:'linear-gradient(90deg,#1f5c3d,#b9bfc4)',pos:{x:545,y:190,w:150,h:105}},
 {id:'h',dorm:'후플푸프',act:'화학 정원',c:'#f3e0a0',d:'#3b342a',a:'#d9a928',gr:'linear-gradient(90deg,#c9971c,#f2d65a)',pos:{x:545,y:320,w:150,h:105}},
-{id:'d',dorm:'기숙사 배정',act:'입장 · 기숙사 배정',c:'#ddd3e8',d:'#5b4a3f',a:'#c9a24b',gr:'linear-gradient(90deg,#7f2530,#243f73,#1f5c3d,#d9a928)',pos:{x:395,y:335,w:125,h:95}},
-{id:'a',dorm:'안내',act:'방문객 응대 · 동선 안내',c:'#efe3c2',d:'#8a6d2b',a:'#e6d7a8',gr:'linear-gradient(90deg,#f3e8c8,#b08d3c)',pos:{x:235,y:335,w:125,h:95}}];
+{id:'d',dorm:'기숙사 배정',act:'기숙사 배정',c:'#ddd3e8',d:'#5b4a3f',a:'#c9a24b',gr:'linear-gradient(90deg,#7f2530,#243f73,#1f5c3d,#d9a928)',pos:{x:395,y:335,w:125,h:95}},
+{id:'a',dorm:'안내',act:'방문객 안내 · 동선 안내',c:'#efe3c2',d:'#8a6d2b',a:'#e6d7a8',gr:'linear-gradient(90deg,#f3e8c8,#b08d3c)',pos:{x:235,y:335,w:125,h:95}}];
 const B=id=>DORMS.find(d=>d.id===id);
 function crest(id,s=40){if(IMG[id])return `<img src="${IMG[id]}" width="${Math.round(s*.92)}" height="${Math.round(s*1.1)}" style="object-fit:contain;vertical-align:middle;margin-right:8px;flex:none" alt="">`;const P='M4 4H36V24C36 36 26 43 20 46C14 43 4 36 4 24Z',q=id=='q'||id=='d',d=q?null:B(id),cs=['#7f2530','#243f73','#1f5c3d','#d9a928'];let inner;
  if(q)inner=`<clipPath id="cp"><path d="${P}"/></clipPath><g clip-path="url(#cp)"><rect x="0" y="0" width="20" height="25" fill="${cs[0]}"/><rect x="20" y="0" width="20" height="25" fill="${cs[1]}"/><rect x="0" y="25" width="20" height="24" fill="${cs[2]}"/><rect x="20" y="25" width="20" height="24" fill="${cs[3]}"/></g><path d="${P}" fill="none" stroke="#c9a24b" stroke-width="2.2"/>`;
@@ -295,7 +295,7 @@ const ROOM={x:40,y:30,w:720,h:434,right:710};
 const FIX=[{n:'시약 준비실',x:40,y:160,w:173,h:304},{n:'책상',x:180,y:30,w:43,h:61}];
 const LM=[{n:'시약준비실 옆',x:12.5,y:63},{n:'개수대 옆',x:96.5,y:50},{n:'출입문 근처',x:13,y:100},{n:'출입문 근처',x:39.5,y:100},{n:'기둥 옆',x:43,y:45},{n:'책상 옆',x:23,y:7}];
 const ROLES0=['실험 진행','재료 준비','안전 및 질서 관리','설명 및 안내','정리 및 보충','안내'];
-const INTRO0='과학과 마법이 만나는 특별한 축제,\n화그와트에 오신 것을 환영합니다!';
+const INTRO0='2026 chemi seed festival,\nHwagwarts';
 const EXPD={
 g:{layout:[['intro','mats'],['steps'],['script','warn'],['staffcheck']],secs:{
  intro:['실험 소개 및 원리','text','식초(아세트산)와 베이킹소다(탄산수소나트륨)가 만나면 이산화탄소 기체가 빠르게 생겨요. 주방세제가 이 기체를 거품으로 붙잡아 화산이 분출하는 것처럼 보입니다.\n반응식: NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑\n산과 염기가 만나 중화되며 기체가 발생하는 대표적인 반응이에요.'],
